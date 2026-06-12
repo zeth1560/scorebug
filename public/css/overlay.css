@@ -1,0 +1,173 @@
+:root {
+  --scorebug-header-bg: #ff0000;
+  --scorebug-header-text: #000000;
+  --scorebug-names-bg: #0080ff;
+  --scorebug-name-color: #ffffff;
+  --scorebug-scores-bg: #000000;
+  --scorebug-score-color: #ffffff;
+  --scorebug-accent: #ff0000;
+  --scorebug-font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  --scorebug-logo-reserve: 80px;
+  --scorebug-min-width: 360px;
+  --info-bar-size: 18px;
+  --info-bar-margin-y: 2px;
+  --team-text-size: 20px;
+  --score-column-width: 52px;
+  --content-padding-x: 12px;
+  --team-block-padding-y: 7px;
+  --team-text-leading: 1.35;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.overlay-root {
+  padding: 18px;
+}
+
+.scorebug {
+  display: inline-grid;
+  grid-template-columns: minmax(0, 1fr) var(--score-column-width);
+  grid-template-rows: auto auto auto;
+  width: fit-content;
+  min-width: var(--scorebug-min-width);
+  max-width: none;
+  font-family: var(--scorebug-font-family);
+}
+
+.scorebug.is-hidden {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.info-bar-top {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.teams-names {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.info-bar-bottom {
+  grid-column: 1;
+  grid-row: 3;
+}
+
+.scores-column {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.info-bar {
+  margin: var(--info-bar-margin-y) 0;
+  padding: 3px var(--content-padding-x) 3px calc(var(--content-padding-x) + var(--scorebug-logo-reserve));
+  font-size: var(--info-bar-size);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: var(--scorebug-header-text);
+  background: var(--scorebug-header-bg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.info-bar.is-empty {
+  display: none;
+}
+
+.teams-names {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--team-block-padding-y) 0;
+  background: var(--scorebug-names-bg);
+}
+
+.team-row {
+  flex: 1 1 50%;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--content-padding-x) 0 calc(var(--content-padding-x) + var(--scorebug-logo-reserve));
+  min-height: 0;
+}
+
+.team-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--team-text-size);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: var(--team-text-leading);
+  text-transform: uppercase;
+  color: var(--scorebug-name-color);
+}
+
+.team-name-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.team-name .dots {
+  display: inline-flex;
+  flex: 0 0 auto;
+  width: 1.15em;
+  gap: 0;
+  justify-content: flex-end;
+}
+
+.team-name .dots .dot {
+  display: inline-block;
+  width: 0.55em;
+  font-size: 0.85em;
+  line-height: 1;
+  color: var(--scorebug-accent);
+}
+
+.team-name .dots .dot.is-off {
+  opacity: 0;
+}
+
+.team-name .dots .dot.is-on {
+  opacity: 1;
+}
+
+.scores-column {
+  display: flex;
+  flex-direction: column;
+  padding: var(--team-block-padding-y) 0;
+  background: var(--scorebug-scores-bg);
+  height: 100%;
+}
+
+.team-score {
+  flex: 1 1 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--team-text-size);
+  font-weight: 800;
+  line-height: var(--team-text-leading);
+  color: var(--scorebug-score-color);
+  min-height: 0;
+}

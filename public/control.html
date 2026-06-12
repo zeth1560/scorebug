@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pickleball Scorebug Control</title>
+    <link rel="stylesheet" href="/css/control.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Pickleball Scorebug Control</h1>
+
+      <section class="card status">
+        <div class="status-row">
+          <span>Serving Team:</span>
+          <strong id="status-serving-team">A</strong>
+        </div>
+        <div class="status-row">
+          <span>Server Number:</span>
+          <strong id="status-server-number">2</strong>
+        </div>
+        <div class="status-row">
+          <span>Overlay:</span>
+          <strong id="status-overlay">Visible</strong>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Live Controls</h2>
+        <div class="button-grid">
+          <button id="btn-point" class="btn btn-primary">Point</button>
+          <button id="btn-fault" class="btn btn-warning">Fault</button>
+          <button id="btn-undo" class="btn btn-secondary">Undo</button>
+          <button id="btn-reset" class="btn btn-danger">Reset</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Event Information</h2>
+        <form id="event-form" class="form-grid">
+          <label for="event-title">Event Title</label>
+          <input id="event-title" name="eventTitle" placeholder="Open Mixed Doubles" />
+          <label for="match-stage">Match Stage</label>
+          <input id="match-stage" name="matchStage" placeholder="Semi-Final" />
+          <button type="submit" class="btn btn-primary">Save Event Info</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Teams / Players</h2>
+        <form id="teams-form" class="form-grid">
+          <label for="team-a-players">Team A Names</label>
+          <input id="team-a-players" name="teamAPlayers" />
+          <label for="team-b-players">Team B Names</label>
+          <input id="team-b-players" name="teamBPlayers" />
+          <button type="submit" class="btn btn-primary">Save Team Names</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Manual Corrections</h2>
+        <form id="score-form" class="form-grid compact">
+          <label for="team-a-score">Team A Score</label>
+          <input id="team-a-score" name="teamAScore" type="number" min="0" step="1" />
+          <label for="team-b-score">Team B Score</label>
+          <input id="team-b-score" name="teamBScore" type="number" min="0" step="1" />
+          <button type="submit" class="btn btn-secondary">Set Score</button>
+        </form>
+
+        <div class="manual-row">
+          <span>Serving Team</span>
+          <div>
+            <button class="btn btn-toggle" data-serving="A">Team A Serving</button>
+            <button class="btn btn-toggle" data-serving="B">Team B Serving</button>
+          </div>
+        </div>
+
+        <div class="manual-row">
+          <span>Server Number</span>
+          <div>
+            <button class="btn btn-toggle" data-server-number="1">Server 1</button>
+            <button class="btn btn-toggle" data-server-number="2">Server 2</button>
+          </div>
+        </div>
+
+        <div class="manual-row">
+          <span>Overlay Visibility</span>
+          <button id="btn-toggle-overlay" class="btn btn-secondary">Toggle Overlay</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Overlay Theme</h2>
+        <form id="theme-form" class="form-grid compact">
+          <label for="theme-font-family">Font Family</label>
+          <select id="theme-font-family" name="fontFamily">
+            <option value="Segoe UI">Segoe UI</option>
+            <option value="Arial">Arial</option>
+            <option value="Tahoma">Tahoma</option>
+            <option value="Verdana">Verdana</option>
+            <option value="Trebuchet MS">Trebuchet MS</option>
+            <option value="Roboto">Roboto</option>
+            <option value="Montserrat">Montserrat</option>
+          </select>
+
+          <label for="theme-logo-reserve">Logo Space (px)</label>
+          <input id="theme-logo-reserve" name="logoReservePx" type="number" min="0" max="300" step="4" />
+
+          <label for="theme-header-bar-color">Event Bar Background</label>
+          <input id="theme-header-bar-color" name="headerBarColor" type="color" />
+
+          <label for="theme-header-text-color">Event Text Color</label>
+          <input id="theme-header-text-color" name="headerTextColor" type="color" />
+
+          <label for="theme-names-bar-color">Names Bar Background</label>
+          <input id="theme-names-bar-color" name="namesBarColor" type="color" />
+
+          <label for="theme-name-color">Name Text Color</label>
+          <input id="theme-name-color" name="nameColor" type="color" />
+
+          <label for="theme-scores-bar-color">Scores Bar Background</label>
+          <input id="theme-scores-bar-color" name="scoresBarColor" type="color" />
+
+          <label for="theme-score-color">Score Text Color</label>
+          <input id="theme-score-color" name="scoreColor" type="color" />
+
+          <label for="theme-accent-color">Server Dot Color</label>
+          <input id="theme-accent-color" name="accentColor" type="color" />
+
+          <button type="submit" class="btn btn-primary">Apply Theme</button>
+        </form>
+      </section>
+    </main>
+
+    <script src="/js/control.js"></script>
+  </body>
+</html>

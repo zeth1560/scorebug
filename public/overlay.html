@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pickleball Scorebug Overlay</title>
+    <link rel="stylesheet" href="/css/overlay.css" />
+  </head>
+  <body>
+    <div id="overlay-root" class="overlay-root">
+      <div id="scorebug" class="scorebug" aria-live="polite">
+        <div class="info-bar info-bar-top" id="event-title"></div>
+        <div class="teams-names">
+          <div class="team-row">
+            <div class="team-name" id="team-a-name">Team A</div>
+          </div>
+          <div class="team-row">
+            <div class="team-name" id="team-b-name">Team B</div>
+          </div>
+        </div>
+        <div class="info-bar info-bar-bottom" id="match-stage"></div>
+        <div class="scores-column">
+          <div class="team-score" id="team-a-score">0</div>
+          <div class="team-score" id="team-b-score">0</div>
+        </div>
+      </div>
+    </div>
+    <script src="/js/overlay.js"></script>
+  </body>
+</html>

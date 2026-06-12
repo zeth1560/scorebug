@@ -1,0 +1,143 @@
+:root {
+  --bg: #0f1422;
+  --card: #192235;
+  --card-border: rgba(255, 255, 255, 0.12);
+  --text: #eaf0ff;
+  --muted: #a8b2ca;
+  --primary: #2f87ff;
+  --warning: #e09123;
+  --danger: #d14545;
+  --secondary: #58627a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #1a2741, #0b101a 55%);
+  color: var(--text);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container {
+  width: min(980px, 100%);
+  margin: 0 auto;
+  padding: 20px;
+  display: grid;
+  gap: 16px;
+}
+
+h1,
+h2 {
+  margin: 0 0 10px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.status {
+  display: grid;
+  gap: 8px;
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.05rem;
+}
+
+.button-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.btn {
+  border: 0;
+  border-radius: 10px;
+  color: #fff;
+  padding: 16px 14px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--primary);
+}
+
+.btn-warning {
+  background: var(--warning);
+}
+
+.btn-danger {
+  background: var(--danger);
+}
+
+.btn-secondary,
+.btn-toggle {
+  background: var(--secondary);
+}
+
+.btn-toggle.is-active {
+  outline: 2px solid #8fd0ff;
+}
+
+.form-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.form-grid.compact {
+  margin-bottom: 14px;
+}
+
+label {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+input {
+  width: 100%;
+  background: #11182a;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 1.1rem;
+  padding: 12px;
+}
+
+select {
+  width: 100%;
+  background: #11182a;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 1.1rem;
+  padding: 12px;
+}
+
+small {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.manual-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
